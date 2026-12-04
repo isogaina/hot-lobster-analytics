@@ -1,0 +1,9 @@
+venv/
+.env
+# サービスアカウントのJSONキー（絶対にコミットしない）
+config/credentials/*
+!config/credentials/.gitkeep
+*.json.key
+data/
+__pycache__/
+*.pyc
