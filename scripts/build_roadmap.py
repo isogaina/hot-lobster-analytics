@@ -41,6 +41,10 @@ PCT = '0.0%;(0.0%);"-"'
 SRC_GA4_SNAP = "Source: GA4 レポートのスナップショット（11/6〜12/3）、ユーザーのスクリーンショット 2026-12-04"
 SRC_GA4_EVT = "Source: GA4 エンゲージメント > イベント（11/6〜12/3）、ユーザーのスクリーンショット 2026-12-04"
 SRC_MS_28 = "Source: makeshop 売上分析（2026-11-06〜2026-12-03）、ユーザーのスクリーンショット 2026-12-04"
+SRC_MS_NOV = "Source: makeshop 商品の売れ筋分析（2026/11/1〜11/30）"
+SRC_STAGE = "Source: ユーザーが設定した段階目標（2026-12-07）"
+DOC_URL = "https://docs.google.com/document/d/1T2BfsdK7TCtDkyJPTOzZlJYYgvt30pD8TvzA9MdWE6s/edit"
+DOC_TITLE = "HOT LOBSTER サイト調査と売上を伸ばす施策（Googleドキュメント）"
 
 
 def note(cell, text):
@@ -84,9 +88,10 @@ rows = [
     ("売上（税込・キャンセル除外）", 794855, "円", "", SRC_MS_28),
     ("うちAmazon Pay", 380738, "円", "", SRC_MS_28 + "、支払方法＝Amazon Payで絞り込み"),
     ("注文件数", None, "件", "makeshopの注文分析で確認して入力する", None),
-    ("推定客単価（注文件数が未入力のときに使う）", 14000, "円",
+    ("推定客単価（注文件数が未入力のときに使う）", 16000, "円",
      "注文件数を入力すると使われなくなる",
-     "Source: Claudeの推定。トップページの商品価格（2匹1.04万〜1.44万円、3匹1.53万〜2.13万円）と送料1,000円から。2026-12-04"),
+     SRC_MS_NOV + "の売上合計688,900円 ÷ 注文件数43件 ＝ 約16,021円を丸めた値。"
+     "43件は商品別の合計（上限値）のため、実際の客単価はこれ以上。ユーザー提示 2026-12-07"),
 ]
 r = 6
 for label, val, unit, memo, src in rows:
@@ -157,10 +162,14 @@ ws_n.freeze_panes = "A6"
 
 # ---------------------------------------------------------------- 月次実績
 ws_m = wb.create_sheet("月次実績")
-title(ws_m, "月次実績と目標", "2026年の売上はmakeshopの月別グラフから読み取った値（±3万円程度の誤差あり）。2027年は毎月入力する")
-header(ws_m, 5, ["月", "売上（円）", "注文件数", "訪問者", "クーポン利用注文", "メール経由注文",
+title(ws_m, "月次実績と目標", "2026年11月は売れ筋分析の実績、それ以外の月はmakeshopの月別グラフから読み取った値"
+      "（±3万円程度の誤差あり）。2027年は毎月5日に前月分を入力する")
+header(ws_m, 5, ["月", "売上（円）", "注文件数", "訪問者", "クーポン利用注文", "LINE・メール経由注文",
+                 "初回クーポン利用件数", "次回クーポン利用件数", "LINE友だち数", "メルマガ登録者数",
                  "客単価", "購入率", "目標月商", "達成率"])
-sales_2026 = [80000, 150000, 190000, 390000, 270000, 160000, 410000, 420000, 130000, 250000, 700000, 157777]
+sales_2026 = [80000, 150000, 190000, 390000, 270000, 160000, 410000, 420000, 130000, 250000, 688900, 157777]
+orders_2026 = {10: 43}  # 11月（売れ筋分析の商品別合計。上限値）
+INPUT_COLS = (3, 4, 5, 6, 7, 8, 9, 10)
 months = [f"2026-{m:02d}" for m in range(1, 13)] + [f"2027-{m:02d}" for m in range(1, 13)]
 for i, mon in enumerate(months):
     rr = 6 + i
@@ -169,20 +178,22 @@ for i, mon in enumerate(months):
     c = ws_m.cell(row=rr, column=2, value=sv)
     c.font = f_input
     c.number_format = NUM
-    for col in (3, 4, 5, 6):
-        cc = ws_m.cell(row=rr, column=col)
+    for col in INPUT_COLS:
+        cc = ws_m.cell(row=rr, column=col, value=orders_2026.get(i) if col == 3 else None)
         cc.font = f_input
         cc.number_format = NUM
     if i >= 12:
-        for col in (2, 3, 4, 5, 6):
+        for col in (2,) + INPUT_COLS:
             ws_m.cell(row=rr, column=col).fill = fill_yellow
-    ws_m.cell(row=rr, column=7, value=f'=IF(OR(B{rr}="",C{rr}=""),"",B{rr}/C{rr})').number_format = NUM
-    ws_m.cell(row=rr, column=8, value=f'=IF(OR(C{rr}="",D{rr}=""),"",C{rr}/D{rr})').number_format = PCT
-    t = ws_m.cell(row=rr, column=9, value="='KPI設定'!$B$5")
+    ws_m.cell(row=rr, column=11, value=f'=IF(OR(B{rr}="",C{rr}=""),"",B{rr}/C{rr})').number_format = NUM
+    ws_m.cell(row=rr, column=12, value=f'=IF(OR(C{rr}="",D{rr}=""),"",C{rr}/D{rr})').number_format = PCT
+    t = ws_m.cell(row=rr, column=13, value="='KPI設定'!$B$5")
     t.font = f_link
     t.number_format = NUM
-    ws_m.cell(row=rr, column=10, value=f'=IF(B{rr}="","",B{rr}/I{rr})').number_format = PCT
+    ws_m.cell(row=rr, column=14, value=f'=IF(B{rr}="","",B{rr}/M{rr})').number_format = PCT
 note(ws_m["B6"], "Source: makeshop 売上分析（月表示、2026-01〜2026-12）の累計グラフから各月の伸び幅を読み取り。ユーザーのスクリーンショット 2026-12-04")
+note(ws_m["B16"], SRC_MS_NOV + "の売上合計 688,900円。ユーザー提示 2026-12-07")
+note(ws_m["C16"], SRC_MS_NOV + "の注文件数の合計 43件。商品別の件数の合計のため上限値（実際の注文件数はこれ以下）。ユーザー提示 2026-12-07")
 note(ws_m["B17"], "Source: makeshop 売上分析「今月の受注金額」¥157,777（12/1〜12/3のみ）。2026-12-04")
 ws_m["A31"] = "平常月の平均（2026年1〜10月）"
 ws_m["A31"].font = f_bold
@@ -200,7 +211,7 @@ ws_m["A34"] = "読み取り値との差"
 ws_m["B34"] = "=B33-B32"
 ws_m["B34"].number_format = NUM
 ws_m.column_dimensions["A"].width = 30
-for col in "BCDEFGHIJ":
+for col in "BCDEFGHIJKLMN":
     ws_m.column_dimensions[col].width = 14
 ws_m.freeze_panes = "B6"
 chart = BarChart()
@@ -208,11 +219,11 @@ chart.type = "col"
 chart.title = "2026年の月別売上と目標月商"
 chart.y_axis.title = "円"
 chart.add_data(Reference(ws_m, min_col=2, min_row=5, max_row=17), titles_from_data=True)
-chart.add_data(Reference(ws_m, min_col=9, min_row=5, max_row=17), titles_from_data=True)
+chart.add_data(Reference(ws_m, min_col=13, min_row=5, max_row=17), titles_from_data=True)
 chart.set_categories(Reference(ws_m, min_col=1, min_row=6, max_row=17))
 chart.height = 9
 chart.width = 20
-ws_m.add_chart(chart, "L5")
+ws_m.add_chart(chart, "P5")
 
 # ---------------------------------------------------------------- KPI設定
 ws_k = wb.create_sheet("KPI設定")
@@ -247,8 +258,11 @@ kpis = [
     ("KPI①", "購入率（訪問者→注文）", "季節ごとの特集、父の日", "=IF(B13=0,0,B12/B13)", "=IF(B13=0,0,(B12+B11)/B13)", PCT,
      "makeshopの注文件数 ÷ GA4の訪問者"),
     ("KPI②", "クーポン利用の注文件数（月）", "購入者に次回クーポンを同梱", 0, "=B11", NUM, "makeshop クーポン分析"),
-    ("KPI③", "メール経由の注文件数（月）", "記念日・季節の案内メール", None, "=B11", NUM,
-     "メール専用クーポンの利用件数、またはGA4（購入計測の修正後）"),
+    ("KPI③", "LINE・メール経由の注文", "記念日・季節の案内（LINE・メール）", None, "=B11", NUM,
+     "LINE・メール専用クーポンの利用件数、またはGA4（購入計測の修正後）"),
+    ("KPI③の手前", "LINE友だち数", "公式LINEを開設（2026年12月）", None, None, NUM, "LINE公式アカウントの管理画面"),
+    ("KPI③の手前", "メルマガ登録者数", "購入時・同梱物で登録を案内（施策C1）", None, None, NUM,
+     "makeshop 会員分析（メルマガ受け取り人数）"),
     ("KGI", "月商", "", "=B6", "=B5", NUM, "makeshop 売上分析"),
 ]
 for i, (kind, ind, act, now, goal, fmt, where) in enumerate(kpis):
@@ -259,20 +273,49 @@ for i, (kind, ind, act, now, goal, fmt, where) in enumerate(kpis):
         c.border = b_thin
         c.alignment = wrap
         c.font = f_body
-    ws_k.cell(row=rr, column=1).font = Font(name=FONT, bold=True, color="FFFFFF")
-    ws_k.cell(row=rr, column=1).fill = fill_kpi if kind != "KGI" else fill_head
+    if kind.endswith("手前"):
+        ws_k.cell(row=rr, column=1).font = f_bold
+        ws_k.cell(row=rr, column=1).fill = fill_box
+    else:
+        ws_k.cell(row=rr, column=1).font = Font(name=FONT, bold=True, color="FFFFFF")
+        ws_k.cell(row=rr, column=1).fill = fill_kpi if kind != "KGI" else fill_head
     ws_k.cell(row=rr, column=4).number_format = fmt
     ws_k.cell(row=rr, column=5).number_format = fmt
 note(ws_k["D17"], "Source: makeshop 売上分析 クーポン分析（11/6〜12/3）でクーポン利用0件。2026-12-04")
 ws_k["D17"].font = f_input
 ws_k["D18"].fill = fill_yellow
 ws_k["D18"].font = f_input
-note(ws_k["D18"], "メルマガの配信状況と、メール経由の注文件数を確認して入力する")
-ws_k["A21"] = "3つのKPIがすべて目標どおりになると、基準月商＋上積み×3になり、目標月商を上回る（1つが未達でも届く）"
-ws_k["A21"].font = f_note
-ws_k["A22"] = "全KPI達成時の月商（見込み）"
-ws_k["B22"] = "=B6+B9*B8"
-ws_k["B22"].number_format = NUM
+note(ws_k["D18"], "LINE・メルマガの配信状況と、LINE・メール経由の注文件数を確認して入力する")
+for a, memo in (("D19", "未確認。公式LINEの開設後、LINE公式アカウントの管理画面で友だち数を確認して入力する"),
+                ("D20", "未確認。makeshopの会員分析でメルマガ受け取り人数を確認して入力する")):
+    ws_k[a].fill = fill_yellow
+    ws_k[a].font = f_input
+    note(ws_k[a], memo)
+ws_k["A23"] = "3つのKPIがすべて目標どおりになると、基準月商＋上積み×3になり、目標月商を上回る（1つが未達でも届く）"
+ws_k["A23"].font = f_note
+ws_k["A24"] = "全KPI達成時の月商（見込み）"
+ws_k["B24"] = "=B6+B9*B8"
+ws_k["B24"].number_format = NUM
+
+# 段階目標（KPI②③）
+ws_k["A26"] = "KPI②③の段階目標（月あたりの件数の目安）"
+ws_k["A26"].font = f_bold
+header(ws_k, 27, ["区分", "指標", "3か月後（2027年3月）", "6か月後（2027年6月）", "12か月後（2027年12月）"])
+for rr, kind, ind, final in ((28, "KPI②", "クーポン利用の注文件数", "=E17"),
+                             (29, "KPI③", "LINE・メール経由の注文", "=E18")):
+    for j, v in enumerate([kind, ind, 5, 10, final]):
+        c = ws_k.cell(row=rr, column=1 + j, value=v)
+        c.border = b_thin
+        c.font = f_body
+        if j >= 2:
+            c.number_format = NUM
+        if j in (2, 3):
+            c.font = f_input
+            note(c, SRC_STAGE)
+    ws_k.cell(row=rr, column=1).font = Font(name=FONT, bold=True, color="FFFFFF")
+    ws_k.cell(row=rr, column=1).fill = fill_kpi
+ws_k["A30"] = "12か月後は最終目標（E17・E18）を参照する。最終目標は客単価から計算するため、注文件数の実績が入ると変わる"
+ws_k["A30"].font = f_note
 ws_k.column_dimensions["A"].width = 34
 ws_k.column_dimensions["B"].width = 30
 ws_k.column_dimensions["C"].width = 30
@@ -293,8 +336,8 @@ sel = [
     ("クーポン利用の注文件数", "購入者に次回クーポンを同梱",
      "○ makeshopのクーポン機能で発行できる", "○ 現状は利用0件で、増やせる余地が大きい",
      "○ 12月の発送分から始められる", "◎", "KPI②"),
-    ("メール経由の注文件数", "記念日・季節の案内メール",
-     "○ メルマガ機能がある", "△ メルマガ登録者数がまだわからない",
+    ("LINE・メール経由の注文", "記念日・季節の案内（LINE・メール）",
+     "○ メルマガ機能があり、公式LINEは12月に開設する", "△ LINE友だち数とメルマガ登録者数がまだわからない",
      "○ 施策カレンダーで配信日を決める", "○", "KPI③"),
     ("客単価", "送料無料ライン、セット商品",
      "○ 価格と送料の設定で変えられる", "△ 価格の方針を社長と相談する必要がある",
@@ -321,12 +364,18 @@ for col, w in zip("ABCDEFG", [22, 24, 30, 30, 30, 8, 10]):
 
 # ---------------------------------------------------------------- 施策カレンダー
 ws_c = wb.create_sheet("施策カレンダー")
-title(ws_c, "2027年 施策カレンダー",
+title(ws_c, "施策カレンダー（2026年12月〜2027年）",
       "特集は需要日の約1か月前に公開する。メールは購入者に、前年の同じ時期の購入をもとに送る", legend=False)
-header(ws_c, 4, ["月", "需要・イベント", "特集（公開の目安）", "メール（配信の目安）", "クーポン", "担当", "状態"])
+ws_c["A3"] = f'=HYPERLINK("{DOC_URL}","施策の詳細：{DOC_TITLE}")'
+header(ws_c, 4, ["月", "需要・イベント", "特集（公開の目安）", "メール（配信の目安）", "クーポン", "サイト・LINE",
+                 "担当", "状態"])
 cal = [
-    ("1月", "新年会・景品、お年賀", "新年会・景品の特集（12/24公開）", "12月購入者へクーポンの案内（1月中旬）", "12月の同梱クーポン（期限3/31）"),
-    ("2月", "バレンタイン、記念日", "記念日ディナーの特集（1月中旬）", "記念日の案内（2/1）", ""),
+    ("2026年12月", "クリスマス、年末年始", "", "", "次回クーポンの同梱を開始",
+     "公式LINEを開設、2026年末・2027年始のお知らせを掲載"),
+    ("1月", "新年会・景品、お年賀", "新年会・景品の特集（12/24公開）", "12月購入者へクーポンの案内（1月中旬）", "12月の同梱クーポン（期限3/31）",
+     "「初めての方へ」の入口位置テスト（1/6〜2/2）"),
+    ("2月", "バレンタイン、記念日", "記念日ディナーの特集（1月中旬）", "記念日の案内（2/1）", "初回クーポンを続けるか判断（2月初め）",
+     "入口位置テストの結果を確認（2月初め）"),
     ("3月", "ホワイトデー、送別会", "ホワイトデー・送別会の特集（2月中旬）", "ホワイトデーの案内（3/1）", "期限前のお知らせ（3月中旬）"),
     ("4月", "お花見、GWの準備", "GWホームパーティーの特集（4月上旬）", "GWの案内（4月中旬）", "2026年4月に売上が多かった理由を確認する"),
     ("5月", "母の日（5/9）、GW", "母の日の特集（4/10公開）", "母の日のお届け締め切りの案内（4/20）", ""),
@@ -341,14 +390,14 @@ cal = [
 ]
 for i, rowv in enumerate(cal):
     rr = 5 + i
-    for j in range(7):
+    for j in range(8):
         v = rowv[j] if j < len(rowv) else ""
         c = ws_c.cell(row=rr, column=1 + j, value=v if v != "" else None)
         c.font = f_body
         c.alignment = wrap
         c.border = b_thin
-    ws_c.cell(row=rr, column=7).fill = fill_yellow
-for col, w in zip("ABCDEFG", [7, 26, 36, 36, 30, 10, 10]):
+    ws_c.cell(row=rr, column=8).fill = fill_yellow
+for col, w in zip("ABCDEFGH", [12, 26, 36, 36, 30, 36, 10, 10]):
     ws_c.column_dimensions[col].width = w
 ws_c.freeze_panes = "B5"
 
@@ -398,7 +447,10 @@ def arrow(cell, formula):
 N = "'数値'!"
 K = "'KPI設定'!"
 # 上段：リピートとメール
-box("H6:H8", f'="記念日・季節のメール"&CHAR(10)&"経由の注文"&CHAR(10)&"目標 "&TEXT({K}E18,"#,##0")&"件"')
+box("F6:F8", f'="KPI③の手前"&CHAR(10)&"LINE友だち "&IF({K}D19="","未確認",TEXT({K}D19,"#,##0")&"人")'
+            f'&CHAR(10)&"メルマガ登録 "&IF({K}D20="","未確認",TEXT({K}D20,"#,##0")&"人")')
+arrow("G7", "→")
+box("H6:H8", f'="記念日・季節の"&CHAR(10)&"LINE・メール経由の注文"&CHAR(10)&"目標 "&TEXT({K}E18,"#,##0")&"件"')
 box("J6:J8", f'="リピート客"&CHAR(10)&"（次回クーポン）"&CHAR(10)&"現状 "&TEXT({K}D17,"#,##0")&"件 → 目標 "&TEXT({K}E17,"#,##0")&"件"')
 arrow("I7", "↘")
 arrow("J9", "↓")
@@ -416,11 +468,15 @@ arrow("K11", "→")
 box("L10:L13", f'="売上"&CHAR(10)&TEXT({N}B12,"#,##0")&"円"&CHAR(10)&"（Amazon Pay "&TEXT({N}B25,"0%")&"）"')
 # KPI吹き出し
 kfont = Font(name=FONT, bold=True, color="FFFFFF")
-box("H4:H5", f'="KPI③"&CHAR(10)&"メール経由 "&TEXT({K}E18,"#,##0")&"件/月"', fill=fill_kpi, font=kfont)
-box("J4:J5", f'="KPI②"&CHAR(10)&"クーポン利用 "&TEXT({K}E17,"#,##0")&"件/月"', fill=fill_kpi, font=kfont)
+def steps(r):
+    return "&\"→\"&".join(f'TEXT({K}{c}{r},"#,##0")' for c in "CDE")
+
+
+box("H4:H5", f'="KPI③"&CHAR(10)&"LINE・メール経由 "&{steps(29)}&"件/月"', fill=fill_kpi, font=kfont)
+box("J4:J5", f'="KPI②"&CHAR(10)&"クーポン利用 "&{steps(28)}&"件/月"', fill=fill_kpi, font=kfont)
 box("D15:J16", f'="KPI①　購入率（訪問者→注文）"&CHAR(10)&TEXT({K}D16,"0.0%")&" → "&TEXT({K}E16,"0.0%")&"（季節ごとの特集・父の日）"', fill=fill_kpi, font=kfont)
-box("L15:L16", f'="KGI　月商"&CHAR(10)&TEXT({K}E19,"#,##0")&"円"', fill=fill_head, font=kfont)
-ws_r["L17"] = f'="基準（平常月）"&TEXT({K}D19,"#,##0")&"円"'
+box("L15:L16", f'="KGI　月商"&CHAR(10)&TEXT({K}E21,"#,##0")&"円"', fill=fill_head, font=kfont)
+ws_r["L17"] = f'="基準（平常月）"&TEXT({K}D21,"#,##0")&"円"'
 ws_r["L17"].font = f_note
 ws_r["L17"].alignment = center
 
@@ -440,8 +496,10 @@ ws_r["C27"].number_format = NUM
 ws_r["C27"].font = f_link
 for rr in range(10, 14):
     ws_r.row_dimensions[rr].height = 18
-for rr in (4, 5, 6, 7, 8, 15, 16):
+for rr in (6, 7, 8, 15, 16):
     ws_r.row_dimensions[rr].height = 20
+for rr in (4, 5):
+    ws_r.row_dimensions[rr].height = 23
 
 ws_r["F19"] = "見えていない数字（取得を進める）"
 ws_r["F19"].font = f_bold
@@ -449,10 +507,14 @@ gaps = [
     "• 注文件数：makeshopの注文分析で確認する",
     "• 購入の流入元：GA4の購入計測（purchase）が8月末から止まっている",
     "• 商品ページの閲覧（view_item）：GA4に記録されていない",
-    "• メール経由の注文：メルマガの配信状況を確認する",
+    "• LINE・メール経由の注文：LINE友だち数とメルマガ登録者数を確認する",
 ]
 for i, t in enumerate(gaps):
     ws_r.cell(row=20 + i, column=6, value=t).font = f_body
+ws_r["F25"] = "施策の詳細"
+ws_r["F25"].font = f_bold
+ws_r["F26"] = f'=HYPERLINK("{DOC_URL}","{DOC_TITLE}")'
+ws_r["F26"].font = Font(name=FONT, color="1155CC", underline="single")
 
 # ---------------------------------------------------------------- データ出典（最後）
 ws_d = wb.create_sheet("データ出典")
@@ -467,9 +529,14 @@ ds = [
      "売上と支払方法の内訳を確認", "2026/11/6〜12/3（支払方法：すべて／Amazon Pay）", "2026-12-04", "", "2", "なし", ""),
     ("月次実績!A5:B17、月次実績!B33", "makeshop", "分析・販促管理 > 売上分析（月表示）", "ユーザーのスクリーンショットから読み取り",
      "過去12か月の月別売上を確認", "2026-01〜2026-12", "2026-12-04", "", "12", "累計グラフの伸び幅から各月の値を算出",
-     "目盛りからの読み取りのため±3万円程度の誤差あり。12月は12/1〜12/3のみ"),
+     "目盛りからの読み取りのため±3万円程度の誤差あり。12月は12/1〜12/3のみ。11月（B16）は7行目の実績に差し替え済み"),
     ("数値!B15", "HOT LOBSTER トップページ", "https://www.hotlobster.jp/", "ユーザーのスクリーンショットから推定",
-     "クリスマス仕様のページを確認", "", "2026-12-04", "", "1", "商品価格と送料から客単価を推定", "注文件数が入力されるまでの仮の値"),
+     "クリスマス仕様のページを確認", "", "2026-12-04", "", "1", "商品価格と送料から客単価を推定",
+     "superseded：2026-12-07に7行目の値（16,000円）に差し替え"),
+    ("数値!B15、月次実績!B16:C16", "makeshop", "分析・販促管理 > 売れ筋分析（商品の売れ筋分析）", "ユーザーが管理画面の数値を提示",
+     "11月の実績を入れる", "2026/11/1〜11/30", "2026-12-07", "", "2",
+     "売上688,900円÷注文43件＝約16,021円を丸めて数値!B15に16,000円として入力",
+     "注文件数は商品別の件数の合計のため上限値（複数商品の注文は重複して数えられる）。実際の客単価は16,021円以上"),
 ]
 for i, rowv in enumerate(ds):
     for j, v in enumerate(rowv):
