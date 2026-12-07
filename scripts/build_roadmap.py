@@ -259,8 +259,8 @@ header(ws_k, 15, ["区分", "指標", "対応する施策", "現状", "目標", 
 kpis = [
     ("KPI①", "購入率（訪問者→注文）", "季節ごとの特集、父の日", "=IF(B13=0,0,B12/B13)", "=IF(B13=0,0,(B12+B11)/B13)", PCT,
      "makeshopの注文件数 ÷ GA4の訪問者"),
-    ("KPI②", "クーポン利用の注文件数（月）", "購入者に次回クーポンを同梱", 0, "=B11", NUM, "makeshop クーポン分析"),
-    ("KPI③", "LINE・メール経由の注文", "記念日・季節の案内（LINE・メール）", None, "=B11", NUM,
+    ("KPI②", "クーポン利用の注文件数（月）", "購入者に次回クーポンを同梱", 0, 24, NUM, "makeshop クーポン分析"),
+    ("KPI③", "LINE・メール経由の注文", "記念日・季節の案内（LINE・メール）", None, 24, NUM,
      "LINE・メール専用クーポンの利用件数、またはGA4（購入計測の修正後）"),
     ("KPI③の手前", "LINE友だち数", "公式LINEを開設（2026年12月）", None, None, NUM, "LINE公式アカウントの管理画面"),
     ("KPI③の手前", "メルマガ登録者数", "購入時・同梱物で登録を案内（施策C1）", None, None, NUM,
@@ -285,6 +285,9 @@ for i, (kind, ind, act, now, goal, fmt, where) in enumerate(kpis):
     ws_k.cell(row=rr, column=5).number_format = fmt
 note(ws_k["D17"], "Source: makeshop 売上分析 クーポン分析（11/6〜12/3）でクーポン利用0件。2026-12-04")
 ws_k["D17"].font = f_input
+for a in ("E17", "E18"):
+    ws_k[a].font = f_input
+    note(ws_k[a], "Source: ユーザーが設定した最終目標（2026-12-07）。客単価16,000円で計算した値。実績の客単価での計算値はB11")
 ws_k["D18"].fill = fill_yellow
 ws_k["D18"].font = f_input
 note(ws_k["D18"], "LINE・メルマガの配信状況と、LINE・メール経由の注文件数を確認して入力する")
@@ -316,7 +319,7 @@ for rr, kind, ind, final in ((28, "KPI②", "クーポン利用の注文件数",
             note(c, SRC_STAGE)
     ws_k.cell(row=rr, column=1).font = Font(name=FONT, bold=True, color="FFFFFF")
     ws_k.cell(row=rr, column=1).fill = fill_kpi
-ws_k["A30"] = "12か月後は最終目標（E17・E18）を参照する。最終目標は客単価から計算するため、注文件数の実績が入ると変わる"
+ws_k["A30"] = "12か月後は最終目標（E17・E18）を参照する。最終目標は月商目標からの計算値（B11）ではなく、24件で固定している"
 ws_k["A30"].font = f_note
 ws_k.column_dimensions["A"].width = 34
 ws_k.column_dimensions["B"].width = 30
