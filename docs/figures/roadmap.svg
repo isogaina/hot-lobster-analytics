@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Noto Sans CJK JP, Noto Sans JP, Hiragino Sans, Meiryo, sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#999"/>
+    </marker>
+    <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#C62828"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="900" fill="#fff"/>
+
+  <!-- タイトル -->
+  <text x="40" y="52" font-size="30" font-weight="700" fill="#222">HOT LOBSTER ビジネスロードマップ（月あたり）</text>
+  <text x="40" y="84" font-size="17" fill="#666">現状：直近28日（2026/11/6〜12/3）　目標：平常月でも月商100万円</text>
+
+  <!-- 上段：メールとリピート -->
+  <rect x="820" y="160" width="200" height="110" rx="10" fill="#FBF3EE" stroke="#333" stroke-width="2"/>
+  <text x="920" y="200" font-size="18" font-weight="700" text-anchor="middle" fill="#222">記念日・季節のメール</text>
+  <text x="920" y="232" font-size="16" text-anchor="middle" fill="#444">経由の注文</text>
+  <text x="920" y="258" font-size="15" text-anchor="middle" fill="#888">現状：未確認</text>
+
+  <rect x="1080" y="160" width="200" height="110" rx="10" fill="#FBF3EE" stroke="#333" stroke-width="2"/>
+  <text x="1180" y="200" font-size="19" font-weight="700" text-anchor="middle" fill="#222">リピート客</text>
+  <text x="1180" y="232" font-size="16" text-anchor="middle" fill="#444">次回クーポンの利用</text>
+  <text x="1180" y="258" font-size="15" text-anchor="middle" fill="#888">現状：0件</text>
+
+  <line x1="1000" y1="270" x2="1110" y2="352" stroke="#333" stroke-width="2.5" marker-end="url(#ah)"/>
+  <line x1="1180" y1="270" x2="1180" y2="348" stroke="#333" stroke-width="2.5" marker-end="url(#ah)"/>
+
+  <!-- KPI②③ -->
+  <rect x="820" y="104" width="200" height="44" rx="22" fill="#C62828"/>
+  <text x="920" y="133" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">KPI③　月27件</text>
+  <rect x="1080" y="104" width="200" height="44" rx="22" fill="#C62828"/>
+  <text x="1180" y="133" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">KPI②　月27件</text>
+
+  <!-- 本線の箱 -->
+  <g font-size="20">
+    <rect x="40" y="350" width="200" height="140" rx="10" fill="#FBF3EE" stroke="#333" stroke-width="2"/>
+    <text x="140" y="395" font-weight="700" text-anchor="middle" fill="#222">流入元</text>
+    <text x="140" y="438" font-size="30" font-weight="700" text-anchor="middle" fill="#8B1A1A">検索 81%</text>
+    <text x="140" y="470" font-size="15" text-anchor="middle" fill="#555">セッション 3,761</text>
+
+    <rect x="300" y="350" width="200" height="140" rx="10" fill="#FBF3EE" stroke="#333" stroke-width="2"/>
+    <text x="400" y="395" font-weight="700" text-anchor="middle" fill="#222">訪問者</text>
+    <text x="400" y="438" font-size="30" font-weight="700" text-anchor="middle" fill="#8B1A1A">3,250人</text>
+    <text x="400" y="470" font-size="15" text-anchor="middle" fill="#555">うち新規 99%</text>
+
+    <rect x="560" y="350" width="200" height="140" rx="10" fill="#FBF3EE" stroke="#333" stroke-width="2"/>
+    <text x="660" y="395" font-weight="700" text-anchor="middle" fill="#222">カート追加</text>
+    <text x="660" y="438" font-size="30" font-weight="700" text-anchor="middle" fill="#8B1A1A">37人</text>
+    <text x="660" y="470" font-size="15" text-anchor="middle" fill="#555">add_to_cart</text>
+
+    <rect x="820" y="350" width="200" height="140" rx="10" fill="#FBF3EE" stroke="#333" stroke-width="2"/>
+    <text x="920" y="395" font-weight="700" text-anchor="middle" fill="#222">決済に進んだ</text>
+    <text x="920" y="438" font-size="30" font-weight="700" text-anchor="middle" fill="#8B1A1A">51人</text>
+    <text x="920" y="470" font-size="15" text-anchor="middle" fill="#555">Amazon Pay 38／通常 13</text>
+
+    <rect x="1080" y="350" width="200" height="140" rx="10" fill="#FBF3EE" stroke="#333" stroke-width="2"/>
+    <text x="1180" y="395" font-weight="700" text-anchor="middle" fill="#222">注文</text>
+    <text x="1180" y="438" font-size="30" font-weight="700" text-anchor="middle" fill="#8B1A1A">約57件</text>
+    <text x="1180" y="470" font-size="15" text-anchor="middle" fill="#555">客単価 約1.4万円（推定）</text>
+
+    <rect x="1340" y="350" width="220" height="140" rx="10" fill="#FBF3EE" stroke="#333" stroke-width="2"/>
+    <text x="1450" y="395" font-weight="700" text-anchor="middle" fill="#222">売上</text>
+    <text x="1450" y="438" font-size="30" font-weight="700" text-anchor="middle" fill="#8B1A1A">79.5万円</text>
+    <text x="1450" y="470" font-size="15" text-anchor="middle" fill="#555">Amazon Pay 48%</text>
+  </g>
+
+  <!-- 本線の矢印と遷移率 -->
+  <line x1="242" y1="420" x2="296" y2="420" stroke="#333" stroke-width="3" marker-end="url(#ah)"/>
+  <line x1="502" y1="420" x2="556" y2="420" stroke="#333" stroke-width="3" marker-end="url(#ah)"/>
+  <text x="530" y="405" font-size="17" font-weight="700" text-anchor="middle" fill="#222">1.1%</text>
+  <line x1="762" y1="420" x2="816" y2="420" stroke="#333" stroke-width="3" marker-end="url(#ah)"/>
+  <text x="790" y="405" font-size="17" font-weight="700" text-anchor="middle" fill="#222">※1</text>
+  <line x1="1022" y1="420" x2="1076" y2="420" stroke="#999" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#ahg)"/>
+  <text x="1050" y="405" font-size="15" text-anchor="middle" fill="#999">※2</text>
+  <line x1="1282" y1="420" x2="1336" y2="420" stroke="#333" stroke-width="3" marker-end="url(#ah)"/>
+
+  <!-- KPI① 括弧 -->
+  <path d="M400,505 L400,525 L1180,525 L1180,505" fill="none" stroke="#C62828" stroke-width="3"/>
+  <line x1="790" y1="525" x2="790" y2="548" stroke="#C62828" stroke-width="3"/>
+  <rect x="520" y="548" width="540" height="72" rx="36" fill="#C62828"/>
+  <text x="790" y="578" font-size="19" font-weight="700" text-anchor="middle" fill="#fff">KPI①　購入率（訪問者→注文）0.5% → 1.4%</text>
+  <text x="790" y="606" font-size="15" text-anchor="middle" fill="#fff">季節ごとの特集・父の日</text>
+
+  <!-- KGI -->
+  <line x1="1450" y1="492" x2="1450" y2="546" stroke="#8B1A1A" stroke-width="3" marker-start="url(#ahr)"/>
+  <rect x="1340" y="548" width="220" height="72" rx="10" fill="#8B1A1A"/>
+  <text x="1450" y="580" font-size="20" font-weight="700" text-anchor="middle" fill="#fff">KGI　月商100万円</text>
+  <text x="1450" y="607" font-size="14" text-anchor="middle" fill="#fff">平常月の基準 24.5万円</text>
+
+  <!-- 流入元の内訳 -->
+  <text x="40" y="540" font-size="16" font-weight="700" fill="#444">流入元の内訳（セッション）</text>
+  <g font-size="15" fill="#444">
+    <text x="40" y="568">Google 検索</text><text x="240" y="568" text-anchor="end">2,287</text>
+    <text x="40" y="592">直接・ブックマーク</text><text x="240" y="592" text-anchor="end">655</text>
+    <text x="40" y="616">Yahoo! 検索</text><text x="240" y="616" text-anchor="end">633</text>
+    <text x="40" y="640">Bing・その他</text><text x="240" y="640" text-anchor="end">186</text>
+  </g>
+
+  <!-- 区切り線と注記 -->
+  <line x1="40" y1="680" x2="1560" y2="680" stroke="#ddd" stroke-width="1.5"/>
+  <g font-size="15" fill="#555">
+    <text x="40" y="712">※1　カート追加 37人より決済に進んだ人 51人の方が多いのは、add_to_cart が一部のボタンで記録されていないため。</text>
+    <text x="40" y="740">※2　GA4では購入完了（purchase）の計測が8月末から止まっている。注文件数は「売上 ÷ 推定客単価1.4万円」で出した推定値。</text>
+    <text x="40" y="768">KPI②・③の目標は、3つのKPIのうち2つを達成すれば月商100万円に届くように設定（1つあたり約37.8万円の上積み）。</text>
+  </g>
+
+  <!-- 凡例 -->
+  <g font-size="15" fill="#444">
+    <rect x="40" y="812" width="34" height="24" rx="4" fill="#FBF3EE" stroke="#333" stroke-width="2"/>
+    <text x="84" y="830">場（人数・件数）</text>
+    <line x1="230" y1="824" x2="276" y2="824" stroke="#333" stroke-width="3" marker-end="url(#ah)"/>
+    <text x="288" y="830">次の場へ進む割合</text>
+    <line x1="440" y1="824" x2="486" y2="824" stroke="#999" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#ahg)"/>
+    <text x="498" y="830">計測できていない</text>
+    <rect x="650" y="812" width="34" height="24" rx="12" fill="#C62828"/>
+    <text x="694" y="830">KPI（重点的に伸ばす指標）</text>
+    <rect x="920" y="812" width="34" height="24" rx="4" fill="#8B1A1A"/>
+    <text x="964" y="830">KGI（最終目標）</text>
+  </g>
+</svg>

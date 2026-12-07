@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" font-family="Noto Sans CJK JP, Noto Sans JP, Hiragino Sans, Meiryo, sans-serif">
+  <rect width="1200" height="720" fill="#fff"/>
+  <text x="40" y="52" font-size="28" font-weight="700" fill="#222">月商100万円までの内訳</text>
+  <text x="40" y="84" font-size="16" fill="#666">KPIを3つ決め、2つが達成できれば100万円に届くように1つあたりの上積みを決める</text>
+
+  <!-- 軸：0円 = y600、1万円 = 0.32px → 100万円 = 320px（y280）、137.8万円 = 441px（y159） -->
+  <line x1="140" y1="600" x2="1100" y2="600" stroke="#999" stroke-width="1.5"/>
+  <g font-size="14" fill="#888" text-anchor="end">
+    <text x="128" y="605">0円</text>
+    <text x="128" y="445">50万円</text>
+    <text x="128" y="285">100万円</text>
+  </g>
+  <line x1="140" y1="440" x2="1100" y2="440" stroke="#eee" stroke-width="1"/>
+
+  <!-- 目標ライン -->
+  <line x1="140" y1="280" x2="1100" y2="280" stroke="#8B1A1A" stroke-width="2.5" stroke-dasharray="10 6"/>
+  <text x="150" y="270" font-size="16" font-weight="700" fill="#8B1A1A">目標 月商100万円</text>
+
+  <!-- 現状（平常月） 24.5万円 → 78px -->
+  <rect x="220" y="522" width="200" height="78" fill="#B9A49A"/>
+  <text x="320" y="568" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">24.5万円</text>
+  <text x="320" y="630" font-size="18" font-weight="700" text-anchor="middle" fill="#333">現状（平常月）</text>
+  <text x="320" y="656" font-size="14" text-anchor="middle" fill="#777">2026年1〜10月の平均</text>
+
+  <!-- 11月 70万円 → 224px -->
+  <rect x="500" y="376" width="200" height="224" fill="#D9C7BE"/>
+  <text x="600" y="495" font-size="18" font-weight="700" text-anchor="middle" fill="#5a4a42">約70万円</text>
+  <text x="600" y="630" font-size="18" font-weight="700" text-anchor="middle" fill="#333">参考：2026年11月</text>
+  <text x="600" y="656" font-size="14" text-anchor="middle" fill="#777">いちばん売れた月</text>
+
+  <!-- 目標の積み上げ：基準78 + 37.75万×3 = 120.8px each -->
+  <rect x="780" y="522" width="200" height="78" fill="#B9A49A"/>
+  <text x="880" y="568" font-size="16" font-weight="700" text-anchor="middle" fill="#fff">基準 24.5万円</text>
+  <rect x="780" y="401" width="200" height="121" fill="#E57373" stroke="#fff" stroke-width="2"/>
+  <text x="880" y="456" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">KPI① 購入率</text>
+  <text x="880" y="480" font-size="15" text-anchor="middle" fill="#fff">＋37.8万円</text>
+  <rect x="780" y="280" width="200" height="121" fill="#D32F2F" stroke="#fff" stroke-width="2"/>
+  <text x="880" y="335" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">KPI② クーポン</text>
+  <text x="880" y="359" font-size="15" text-anchor="middle" fill="#fff">＋37.8万円</text>
+  <rect x="780" y="159" width="200" height="121" fill="#9A1B1B" stroke="#fff" stroke-width="2"/>
+  <text x="880" y="214" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">KPI③ メール</text>
+  <text x="880" y="238" font-size="15" text-anchor="middle" fill="#fff">＋37.8万円</text>
+  <text x="880" y="146" font-size="16" font-weight="700" text-anchor="middle" fill="#333">全部達成で137.8万円</text>
+  <text x="880" y="630" font-size="18" font-weight="700" text-anchor="middle" fill="#333">目標の組み立て</text>
+  <text x="880" y="656" font-size="14" text-anchor="middle" fill="#777">1つ未達でも100万円に届く</text>
+
+  <text x="40" y="700" font-size="14" fill="#888">売上はmakeshopの月別グラフからの読み取り値（±3万円程度）。1つあたりの上積み＝（100万円 − 24.5万円）÷ 2</text>
+</svg>
